@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :communication do
-    client { nil }
-    communication_type { 1 }
-    status { 1 }
-    content { "MyText" }
+    association :client
+    communication_type { :email }
+    content { Faker::Lorem.sentence }
+    status { :pending }
   end
 end

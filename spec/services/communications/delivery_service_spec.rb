@@ -1,8 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Communications::DeliveryService do
-  let(:client) { Client.create!(name: "Carlos", email: "carlos@example.com", phone: "11999999999") }
-  let(:communication) { Communication.create!(client: client, communication_type: :email, content: "Teste", status: :pending) }
+  let(:communication) { create(:communication) }
   subject { described_class.new(communication) }
 
   context "quando o envio tem sucesso" do
@@ -14,7 +13,7 @@ RSpec.describe Communications::DeliveryService do
 
   context "quando ocorre um erro no envio" do
     before do
-      allow_any_instance_of(Communications::DeliveryService)
+      allow_any_instance_of(described_class)
         .to receive(:send_via_sendgrid)
         .and_raise(StandardError, "Erro de Conexão")
     end

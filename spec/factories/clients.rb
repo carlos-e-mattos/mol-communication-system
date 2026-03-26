@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :client do
-    name { "MyString" }
-    email { "MyString" }
-    phone { "MyString" }
+    name { Faker::Name.name }
+    email { Faker::Internet.unique.email }
+    phone { Faker::PhoneNumber.phone_number }
   end
 end
