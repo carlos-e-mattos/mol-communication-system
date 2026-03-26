@@ -26,11 +26,18 @@ module Communications
     private
 
     def send_via_sendgrid
-      Rails.logger.info "Enviando E-mail para #{@client.email} via SendGrid..."
+      Integrations::SendgridService.new(
+        to: @client.email,
+        subject: "Comunicação MOL",
+        body: @communication.content
+      ).call
     end
 
     def send_via_twilio
-      Rails.logger.info "Enviando SMS para #{@client.phone} via Twilio..."
+      Integrations::TwilioService.new(
+        to: @client.phone,
+        message: @communication.content
+      ).call
     end
   end
 end
