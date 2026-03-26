@@ -25,5 +25,20 @@ services:
       - db
       - redis
 
+  sidekiq:
+    build:
+      context: .
+      target: build
+    command: bundle exec sidekiq
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgresql://postgres:password@db:5432/mol_development
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - .:/rails
+    depends_on:
+      - db
+      - redis
+
 volumes:
   postgres_data:

@@ -1,0 +1,79 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0">Comunicações</h4>
+  <button class="btn btn-primary" ng-click="newCommunication()" ng-if="!showForm">
+    <i class="bi bi-plus-lg me-1"></i>Nova Comunicação
+  </button>
+</div>
+
+<div class="card mb-4" ng-if="showForm">
+  <div class="card-body">
+    <h6 class="mb-3">{{ editing ? 'Editar' : 'Nova' }} Comunicação</h6>
+    <div class="alert alert-danger" ng-if="error">{{ error }}</div>
+    <form ng-submit="saveCommunication()">
+      <div class="mb-3">
+        <label class="form-label">Cliente <span class="text-danger">*</span></label>
+        <select class="form-select" ng-model="form.client_id" required>
+          <option value="">Selecione...</option>
+          <option ng-repeat="client in clients" value="{{ client.id }}">{{ client.name }}</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Tipo <span class="text-danger">*</span></label>
+        <select class="form-select" ng-model="form.communication_type" required>
+          <option value="">Selecione...</option>
+          <option value="email">E-mail</option>
+          <option value="sms">SMS</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Conteúdo <span class="text-danger">*</span></label>
+        <textarea class="form-control" ng-model="form.content" rows="3" required></textarea>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-lg me-1"></i>Salvar
+        </button>
+        <button type="button" class="btn btn-outline-secondary" ng-click="cancel()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Cliente</th>
+          <th>Tipo</th>
+          <th>Conteúdo</th>
+          <th>Status</th>
+          <th>Criado em</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="c in communications">
+          <td class="fw-semibold">{{ c.client.name }}</td>
+          <td>{{ typeLabel(c.communication_type) }}</td>
+          <td>{{ c.content | limitTo:60 }}{{ c.content.length > 60 ? '...' : '' }}</td>
+          <td>
+            <span class="badge" ng-class="statusClass(c.status)">{{ statusLabel(c.status) }}</span>
+          </td>
+          <td class="text-muted small">{{ c.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary me-1" ng-click="editCommunication(c)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" ng-click="deleteCommunication(c.id)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr ng-if="communications.length === 0">
+          <td colspan="6" class="text-center text-muted py-4">Nenhuma comunicação cadastrada.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
